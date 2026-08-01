@@ -22,3 +22,9 @@ export interface AuthSessionResponse {
 export interface RefreshResponse {
   accessToken: string;
 }
+
+// Uniform body shape both /auth/forgot-password and /auth/reset-password
+// return on success.
+export interface MessageResponse {
+  message: string;
+}

@@ -50,7 +50,13 @@ function shapeError(error: AxiosError): Error {
 // would trigger a doomed refresh attempt (no session exists yet), and
 // that refresh call's own failure message ("invalid refresh token") would
 // overwrite the real "invalid email or password" error shown to the user.
-const PUBLIC_AUTH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh"];
+const PUBLIC_AUTH_PATHS = [
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+];
 
 api.interceptors.response.use(
   (response) => response.data.data,

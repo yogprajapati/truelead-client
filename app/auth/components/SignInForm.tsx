@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signInSchema, type SignInInput } from "@/app/schemas/auth";
@@ -79,6 +80,9 @@ export default function SignInForm({ onSuccess }: SignInFormProps) {
             {errors.password.message}
           </p>
         )}
+        <Link href="/auth/forgot-password" className="self-end text-sm font-medium text-primary">
+          Forgot password?
+        </Link>
       </div>
 
       <button

@@ -4,11 +4,22 @@ import type { LeadListItem } from "@/app/types/leads";
 interface LeadTableProps {
   leads: LeadListItem[];
   isLoading: boolean;
+  pendingLeadId: string | null;
+  rowErrors: Record<string, string>;
+  onRetry: (leadId: string) => void;
+  onDelete: (leadId: string) => void;
 }
 
-const COLUMNS = ["Company", "Website", "Status", "Review Status", "Uploaded"];
+const COLUMNS = ["Company", "Website", "Status", "Review Status", "Uploaded", "Actions"];
 
-export default function LeadTable({ leads, isLoading }: LeadTableProps) {
+export default function LeadTable({
+  leads,
+  isLoading,
+  pendingLeadId,
+  rowErrors,
+  onRetry,
+  onDelete,
+}: LeadTableProps) {
   return (
     <div className="overflow-x-auto rounded-DEFAULT border border-border">
       <table className="w-full min-w-[640px] border-collapse text-left">
@@ -38,7 +49,16 @@ export default function LeadTable({ leads, isLoading }: LeadTableProps) {
               </td>
             </tr>
           ) : (
-            leads.map((lead) => <LeadRow key={lead.lead_id} lead={lead} />)
+            leads.map((lead) => (
+              <LeadRow
+                key={lead.lead_id}
+                lead={lead}
+                isPending={pendingLeadId === lead.lead_id}
+                error={rowErrors[lead.lead_id]}
+                onRetry={onRetry}
+                onDelete={onDelete}
+              />
+            ))
           )}
         </tbody>
       </table>

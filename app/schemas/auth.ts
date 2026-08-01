@@ -20,8 +20,9 @@ export const PASSWORD_REQUIREMENTS_HINT =
 
 // A single combined message listing exactly what's still missing, rather
 // than one .regex() check per rule (which would only ever surface the
-// first failing rule at a time).
-const strongPasswordSchema = z.string().superRefine((value, ctx) => {
+// first failing rule at a time). Exported so resetPasswordSchema below can
+// reuse the exact same rule instead of duplicating it.
+export const strongPasswordSchema = z.string().superRefine((value, ctx) => {
   const missing: string[] = [];
   if (value.length < 8) missing.push("at least 8 characters");
   if (!PASSWORD_RULES.lowercase.test(value)) missing.push("a lowercase letter");
@@ -89,3 +90,22 @@ export function resolveSignUpPayload(data: SignUpInput): SignUpPayload {
     website: data.website,
   };
 }
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().min(1, "Email is required").email("Enter a valid email address"),
+});
+
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z
+  .object({
+    password: strongPasswordSchema,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.confirmPassword !== data.password) {
+      ctx.addIssue({ code: "custom", path: ["confirmPassword"], message: "Passwords do not match" });
+    }
+  });
+
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

@@ -8,6 +8,7 @@ import Pagination from "@/app/dashboard/leads/components/Pagination";
 import UploadBatchButton from "@/app/dashboard/leads/components/UploadBatchButton";
 import UploadPreviewDialog from "@/app/dashboard/leads/components/UploadPreviewDialog";
 import { useBatchUpload } from "@/app/dashboard/leads/hooks/useBatchUpload";
+import { useLeadActions } from "@/app/dashboard/leads/hooks/useLeadActions";
 import type { LeadListResponse, SortDir, SortField, StatusFilter } from "@/app/types/leads";
 
 const PAGE_SIZE = 20;
@@ -40,6 +41,17 @@ export default function LeadsPage() {
       setPage(1);
       setRefreshKey((k) => k + 1);
     },
+  });
+
+  // A retried lead's status changes in place (still on this page); a
+  // deleted lead disappears from this page's count. Both cases are
+  // covered by a plain refetch of the current page, same as upload's
+  // refreshKey bump — simplest option that stays correct, at the cost of
+  // page.tsx not currently handling "this delete emptied the last item on
+  // the current page" (falls back to whatever Pagination already does for
+  // an out-of-range page).
+  const leadActions = useLeadActions({
+    onChanged: () => setRefreshKey((k) => k + 1),
   });
 
   // Debounce the search box so every keystroke doesn't fire a request.
@@ -130,7 +142,14 @@ export default function LeadsPage() {
         }}
       />
 
-      <LeadTable leads={data?.leads ?? []} isLoading={isLoading} />
+      <LeadTable
+        leads={data?.leads ?? []}
+        isLoading={isLoading}
+        pendingLeadId={leadActions.pendingLeadId}
+        rowErrors={leadActions.errors}
+        onRetry={leadActions.retryLead}
+        onDelete={leadActions.deleteLead}
+      />
 
       {data && data.total_count > 0 && (
         <Pagination
