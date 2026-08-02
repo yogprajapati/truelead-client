@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import SendConfirmationDialog from "@/app/dashboard/reports/components/SendConfirmationDialog";
+import Card from "@/app/components/ui/Card";
 
 interface EmailComposerProps {
   companyName: string;
@@ -46,7 +47,7 @@ export default function EmailComposer({
   const [showConfirm, setShowConfirm] = useState(false);
 
   return (
-    <div className="flex flex-col gap-4 rounded-DEFAULT border border-border bg-background p-5">
+    <Card className="flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-foreground/50">
           Compose Outreach Email
@@ -115,6 +116,6 @@ export default function EmailComposer({
           onCancel={() => setShowConfirm(false)}
         />
       )}
-    </div>
+    </Card>
   );
 }

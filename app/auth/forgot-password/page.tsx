@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import ForgotPasswordForm from "@/app/auth/forgot-password/components/ForgotPasswordForm";
+import Card from "@/app/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Forgot Password | TrueLead",
@@ -20,9 +21,9 @@ export default function ForgotPasswordPage() {
           Back to Home
         </Link>
       </div>
-      <div className="w-full max-w-sm overflow-hidden rounded-DEFAULT border border-border bg-background">
+      <Card className="w-full max-w-sm overflow-hidden">
         <ForgotPasswordForm />
-      </div>
+      </Card>
     </main>
   );
 }

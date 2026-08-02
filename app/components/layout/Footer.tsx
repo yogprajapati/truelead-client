@@ -2,11 +2,12 @@ import Link from "next/link";
 import { SITE_TAGLINE, COPYRIGHT_YEAR, COPYRIGHT_SUFFIX } from "@/app/constants/landing/site";
 import { FOOTER_COLUMNS } from "@/app/constants/landing/footer";
 import BrandName from "@/app/components/BrandName";
+import Container from "@/app/components/ui/Container";
 
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-muted">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <Container className="py-16">
         <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-3">
           <div className="md:col-span-1">
             <p className="text-lg font-bold">
@@ -37,7 +38,7 @@ export default function Footer() {
         <p className="mt-12 border-t border-border pt-8 text-sm text-foreground/60">
           © {COPYRIGHT_YEAR} <BrandName /> {COPYRIGHT_SUFFIX}
         </p>
-      </div>
+      </Container>
     </footer>
   );
 }

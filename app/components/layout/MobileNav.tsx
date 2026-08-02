@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAV_LINKS, CTA_LABEL, CTA_HREF } from "@/app/constants/landing/nav";
+import Button from "@/app/components/ui/Button";
 
 interface MobileNavProps {
   open: boolean;
@@ -24,13 +25,9 @@ export default function MobileNav({ open, onNavigate }: MobileNavProps) {
           {link.label}
         </Link>
       ))}
-      <Link
-        href={CTA_HREF}
-        onClick={onNavigate}
-        className="inline-flex items-center justify-center rounded-DEFAULT bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-      >
+      <Button href={CTA_HREF} onClick={onNavigate} size="sm">
         {CTA_LABEL}
-      </Link>
+      </Button>
     </div>
   );
 }

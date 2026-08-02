@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/app/components/ui/Select";
 import type { SortDir, SortField, StatusFilter } from "@/app/types/leads";
 
 interface LeadFilterBarProps {
@@ -51,35 +52,25 @@ export default function LeadFilterBar({
         className="w-full rounded-DEFAULT border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none sm:max-w-xs"
       />
 
-      <div className="flex gap-3">
-        <select
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Select
           value={status}
-          onChange={(e) => onStatusChange(e.target.value as StatusFilter)}
+          onValueChange={(v) => onStatusChange(v as StatusFilter)}
+          options={STATUS_OPTIONS}
           aria-label="Filter by review status"
-          className="rounded-DEFAULT border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-        >
-          {STATUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          className="min-w-0"
+        />
 
-        <select
+        <Select
           value={`${sortBy}:${sortDir}`}
-          onChange={(e) => {
-            const [field, dir] = e.target.value.split(":") as [SortField, SortDir];
+          onValueChange={(v) => {
+            const [field, dir] = v.split(":") as [SortField, SortDir];
             onSortChange(field, dir);
           }}
+          options={SORT_OPTIONS}
           aria-label="Sort leads"
-          className="rounded-DEFAULT border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-        >
-          {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          className="min-w-0"
+        />
       </div>
     </div>
   );

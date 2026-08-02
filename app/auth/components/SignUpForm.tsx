@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PASSWORD_REQUIREMENTS_HINT, resolveSignUpPayload, signUpSchema, type SignUpInput } from "@/app/schemas/auth";
 import { OTHERS_VALUE, SECTOR_SUB_SECTORS, SECTORS } from "@/app/constants/auth/sectors";
 import { api } from "@/app/lib/api";
 import PasswordInput from "@/app/auth/components/PasswordInput";
+import Button from "@/app/components/ui/Button";
+import Select from "@/app/components/ui/Select";
 import type { AuthSessionResponse } from "@/app/types/auth";
 
 interface SignUpFormProps {
@@ -52,7 +54,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-4 px-8 py-10">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-4 px-6 py-8 sm:px-8 sm:py-10">
       <div>
         <h2 className="text-2xl font-bold text-foreground">Create an account</h2>
         <p className="mt-1 text-sm text-foreground/70">Tell us a bit about your company.</p>
@@ -117,23 +119,21 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
       </Field>
 
       <Field id="signup-sector" label="Sector" error={errors.sector?.message}>
-        <select
-          id="signup-sector"
-          defaultValue=""
-          aria-invalid={!!errors.sector}
-          aria-describedby={errors.sector ? "signup-sector-error" : undefined}
-          className="rounded-DEFAULT border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary"
-          {...register("sector")}
-        >
-          <option value="" disabled>
-            Select a sector
-          </option>
-          {SECTORS.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <Controller
+          control={control}
+          name="sector"
+          render={({ field }) => (
+            <Select
+              id="signup-sector"
+              value={field.value ?? ""}
+              onValueChange={field.onChange}
+              options={SECTORS.map((s) => ({ value: s, label: s }))}
+              placeholder="Select a sector"
+              aria-invalid={!!errors.sector}
+              aria-describedby={errors.sector ? "signup-sector-error" : undefined}
+            />
+          )}
+        />
       </Field>
 
       {isSectorOther && (
@@ -151,24 +151,22 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
       )}
 
       <Field id="signup-sub-sector" label="Sub-Sector" error={errors.subSectorChoice?.message}>
-        <select
-          id="signup-sub-sector"
-          defaultValue=""
-          disabled={!sector}
-          aria-invalid={!!errors.subSectorChoice}
-          aria-describedby={errors.subSectorChoice ? "signup-sub-sector-error" : undefined}
-          className="rounded-DEFAULT border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary disabled:opacity-60"
-          {...register("subSectorChoice")}
-        >
-          <option value="" disabled>
-            {sector ? "Select a sub-sector" : "Select a sector first"}
-          </option>
-          {subSectorOptions.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <Controller
+          control={control}
+          name="subSectorChoice"
+          render={({ field }) => (
+            <Select
+              id="signup-sub-sector"
+              value={field.value ?? ""}
+              onValueChange={field.onChange}
+              options={subSectorOptions.map((s) => ({ value: s, label: s }))}
+              placeholder={sector ? "Select a sub-sector" : "Select a sector first"}
+              disabled={!sector}
+              aria-invalid={!!errors.subSectorChoice}
+              aria-describedby={errors.subSectorChoice ? "signup-sub-sector-error" : undefined}
+            />
+          )}
+        />
       </Field>
 
       {isSubSectorOther && (
@@ -212,13 +210,9 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
         />
       </Field>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-2 inline-flex items-center justify-center rounded-DEFAULT bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-      >
+      <Button type="submit" disabled={isSubmitting} className="mt-2 w-full">
         {isSubmitting ? "Creating account..." : "Create account"}
-      </button>
+      </Button>
     </form>
   );
 }

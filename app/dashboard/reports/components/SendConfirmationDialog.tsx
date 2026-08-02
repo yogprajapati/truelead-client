@@ -1,5 +1,7 @@
 "use client";
 
+import Modal from "@/app/components/ui/Modal";
+
 interface SendConfirmationDialogProps {
   to: string;
   subject: string;
@@ -24,17 +26,19 @@ export default function SendConfirmationDialog({
   onCancel,
 }: SendConfirmationDialogProps) {
   return (
-    <div
+    <Modal
+      open
+      onClose={onCancel}
+      maxWidth="max-w-xl"
+      zIndexClassName="z-[60]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="send-confirm-heading"
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/40 p-4"
     >
-      <div className="flex max-h-[85vh] w-full max-w-xl flex-col gap-4 overflow-auto rounded-DEFAULT border border-border bg-background p-6 shadow-lg">
-        <h2 id="send-confirm-heading" className="text-lg font-bold text-foreground">
-          Verify sending this tailored copy to the target enterprise via your configured system
-          account?
-        </h2>
+      <h2 id="send-confirm-heading" className="text-lg font-bold text-foreground">
+        Verify sending this tailored copy to the target enterprise via your configured system
+        account?
+      </h2>
 
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-DEFAULT border border-border bg-muted p-3 text-sm">
           <dt className="font-semibold text-foreground/70">To</dt>
@@ -70,7 +74,6 @@ export default function SendConfirmationDialog({
             {isSubmitting ? "Confirming..." : "Confirm Approval"}
           </button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

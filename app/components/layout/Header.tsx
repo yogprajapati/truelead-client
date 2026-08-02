@@ -6,6 +6,8 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS, CTA_LABEL, CTA_HREF } from "@/app/constants/landing/nav";
 import MobileNav from "@/app/components/layout/MobileNav";
 import BrandName from "@/app/components/BrandName";
+import Container from "@/app/components/ui/Container";
+import Button from "@/app/components/ui/Button";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -20,7 +22,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <Container className="flex items-center justify-between py-4">
         <Link href="/" className="text-xl font-bold tracking-tight">
           <BrandName />
         </Link>
@@ -38,12 +40,9 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Link
-            href={CTA_HREF}
-            className="inline-flex items-center justify-center rounded-DEFAULT bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
+          <Button href={CTA_HREF} size="sm">
             {CTA_LABEL}
-          </Link>
+          </Button>
         </div>
 
         <button
@@ -56,7 +55,7 @@ export default function Header() {
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
-      </div>
+      </Container>
 
       <MobileNav open={mobileOpen} onNavigate={closeMobileNav} />
     </header>

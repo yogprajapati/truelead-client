@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import ResetPasswordForm from "@/app/auth/reset-password/components/ResetPasswordForm";
+import Card from "@/app/components/ui/Card";
 
 // Reads ?token= the same way AuthPageClient already reads ?mode= — a
 // query-string param is the natural fit for a value that arrives via an
@@ -23,11 +24,11 @@ export default function ResetPasswordPageClient() {
           Back to Home
         </Link>
       </div>
-      <div className="w-full max-w-sm overflow-hidden rounded-DEFAULT border border-border bg-background">
+      <Card className="w-full max-w-sm overflow-hidden">
         {token ? (
           <ResetPasswordForm token={token} />
         ) : (
-          <div className="flex w-full max-w-sm flex-col gap-4 px-8 py-10 text-center">
+          <div className="flex w-full max-w-sm flex-col gap-4 px-6 py-8 text-center sm:px-8 sm:py-10">
             <h2 className="text-2xl font-bold text-foreground">Invalid reset link</h2>
             <p className="text-sm text-foreground/70">
               This password reset link is missing or malformed. Please request a new one.
@@ -37,7 +38,7 @@ export default function ResetPasswordPageClient() {
             </Link>
           </div>
         )}
-      </div>
+      </Card>
     </main>
   );
 }

@@ -7,6 +7,7 @@ import {
 import HybridCatalogTabs from "@/app/dashboard/search/components/HybridCatalogTabs";
 import ProductCatalogGrid from "@/app/dashboard/search/components/ProductCatalogGrid";
 import ServicePortfolio from "@/app/dashboard/search/components/ServicePortfolio";
+import Card from "@/app/components/ui/Card";
 
 interface CompanyResultCardProps {
   company: FirmographicLookup;
@@ -22,7 +23,7 @@ export default function CompanyResultCard({ company }: CompanyResultCardProps) {
   const services = company.services ?? [];
 
   return (
-    <div className="rounded-DEFAULT border border-border bg-background">
+    <Card>
       <div className="flex flex-col gap-4 border-b border-border p-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-4">
           {company.logo_url ? (
@@ -91,6 +92,6 @@ export default function CompanyResultCard({ company }: CompanyResultCardProps) {
           <ServicePortfolio services={services} />
         )}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import ReviewStatusBadge from "@/app/components/ReviewStatusBadge";
 import EmailComposer from "@/app/dashboard/reports/components/EmailComposer";
+import Card from "@/app/components/ui/Card";
 import { REVIEW_STATUS_APPROVED, REVIEW_STATUS_REJECTED } from "@/app/types/leads";
 import type { LeadReport } from "@/app/types/report";
 
@@ -69,7 +70,7 @@ export default function ReportDetailPanel({ leadId, companyName, onReviewed }: R
   };
 
   return (
-    <div className="rounded-DEFAULT border border-border bg-background">
+    <Card>
       <div className="border-b border-border px-6 py-4">
         <h2 className="text-lg font-bold text-foreground">{companyName}</h2>
       </div>
@@ -145,6 +146,6 @@ export default function ReportDetailPanel({ leadId, companyName, onReviewed }: R
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 }

@@ -1,9 +1,10 @@
 import { VALUE_PROPS_CONTENT, VALUE_PROPS } from "@/app/constants/landing/value-props";
+import Container from "@/app/components/ui/Container";
 
 export default function ValueProps() {
   return (
     <section aria-labelledby="value-props-heading" className="border-t border-border bg-muted">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <Container className="py-24">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
             {VALUE_PROPS_CONTENT.eyebrow}
@@ -31,7 +32,7 @@ export default function ValueProps() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

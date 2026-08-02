@@ -19,7 +19,7 @@ export default function UploadBatchButton({ onFileSelected, disabled }: UploadBa
         type="button"
         disabled={disabled}
         onClick={() => inputRef.current?.click()}
-        className="rounded-DEFAULT bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full shrink-0 whitespace-nowrap rounded-DEFAULT bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         Upload Leads
       </button>

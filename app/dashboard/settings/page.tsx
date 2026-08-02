@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OTHERS_VALUE, SECTOR_SUB_SECTORS, SECTORS } from "@/app/constants/auth/sectors";
 import { api } from "@/app/lib/api";
@@ -12,6 +12,8 @@ import {
   settingsSchema,
   type SettingsInput,
 } from "@/app/schemas/settings";
+import Select from "@/app/components/ui/Select";
+import Button from "@/app/components/ui/Button";
 import type { AuthUser } from "@/app/types/auth";
 
 // The Settings page: lets a company edit its own profile (Name, Sector,
@@ -116,18 +118,19 @@ export default function SettingsPage() {
         </Field>
 
         <Field id="settings-sector" label="Sector" error={errors.sector?.message}>
-          <select
-            id="settings-sector"
-            aria-invalid={!!errors.sector}
-            className="rounded-DEFAULT border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary"
-            {...register("sector")}
-          >
-            {SECTORS.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={control}
+            name="sector"
+            render={({ field }) => (
+              <Select
+                id="settings-sector"
+                value={field.value ?? ""}
+                onValueChange={field.onChange}
+                options={SECTORS.map((s) => ({ value: s, label: s }))}
+                aria-invalid={!!errors.sector}
+              />
+            )}
+          />
         </Field>
 
         {isSectorOther && (
@@ -144,18 +147,19 @@ export default function SettingsPage() {
         )}
 
         <Field id="settings-sub-sector" label="Sub-Sector" error={errors.subSectorChoice?.message}>
-          <select
-            id="settings-sub-sector"
-            aria-invalid={!!errors.subSectorChoice}
-            className="rounded-DEFAULT border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary"
-            {...register("subSectorChoice")}
-          >
-            {subSectorOptions.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={control}
+            name="subSectorChoice"
+            render={({ field }) => (
+              <Select
+                id="settings-sub-sector"
+                value={field.value ?? ""}
+                onValueChange={field.onChange}
+                options={subSectorOptions.map((s) => ({ value: s, label: s }))}
+                aria-invalid={!!errors.subSectorChoice}
+              />
+            )}
+          />
         </Field>
 
         {isSubSectorOther && (
@@ -196,13 +200,9 @@ export default function SettingsPage() {
           />
         </Field>
 
-        <button
-          type="submit"
-          disabled={isSubmitting || !isDirty}
-          className="mt-2 inline-flex w-fit items-center justify-center rounded-DEFAULT bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <Button type="submit" disabled={isSubmitting || !isDirty} size="sm" className="mt-2 w-fit">
           {isSubmitting ? "Saving..." : "Save changes"}
-        </button>
+        </Button>
       </form>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Modal from "@/app/components/ui/Modal";
 import type { CsvPreview } from "@/app/types/upload";
 
 interface UploadPreviewDialogProps {
@@ -28,26 +29,27 @@ export default function UploadPreviewDialog({
   );
 
   return (
-    <div
+    <Modal
+      open
+      onClose={onCancel}
+      maxWidth="max-w-3xl"
       role="dialog"
       aria-modal="true"
       aria-labelledby="upload-preview-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4"
     >
-      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col gap-4 rounded-DEFAULT border border-border bg-background p-6 shadow-lg">
-        <div>
-          <h2 id="upload-preview-heading" className="text-lg font-bold text-foreground">
-            Confirm batch: {fileName}
-          </h2>
-          <p className="mt-1 text-sm text-foreground/70">
-            Showing the first {preview.rows.length} row{preview.rows.length === 1 ? "" : "s"}.
-            {conflictCount > 0 && (
-              <span className="ml-1 font-medium text-primary">
-                {conflictCount} potential issue{conflictCount === 1 ? "" : "s"} highlighted below.
-              </span>
-            )}
-          </p>
-        </div>
+      <div>
+        <h2 id="upload-preview-heading" className="text-lg font-bold text-foreground">
+          Confirm batch: {fileName}
+        </h2>
+        <p className="mt-1 text-sm text-foreground/70">
+          Showing the first {preview.rows.length} row{preview.rows.length === 1 ? "" : "s"}.
+          {conflictCount > 0 && (
+            <span className="ml-1 font-medium text-primary">
+              {conflictCount} potential issue{conflictCount === 1 ? "" : "s"} highlighted below.
+            </span>
+          )}
+        </p>
+      </div>
 
         <div className="overflow-auto rounded-DEFAULT border border-border">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
@@ -102,7 +104,6 @@ export default function UploadPreviewDialog({
             {isSubmitting ? "Processing..." : "Confirm & Process Batch"}
           </button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

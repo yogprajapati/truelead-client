@@ -1,4 +1,5 @@
 import { PROBLEM_CONTENT } from "@/app/constants/landing/problem";
+import Container from "@/app/components/ui/Container";
 
 export default function ProblemSection() {
   return (
@@ -7,7 +8,7 @@ export default function ProblemSection() {
       aria-labelledby="problem-heading"
       className="border-t border-border bg-muted"
     >
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <Container className="py-24">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
             {PROBLEM_CONTENT.eyebrow}
@@ -20,7 +21,7 @@ export default function ProblemSection() {
           </h2>
         </div>
 
-        <ul className="mt-12 grid gap-8 md:grid-cols-3">
+        <ul className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3">
           {PROBLEM_CONTENT.bullets.map((bullet) => (
             <li
               key={bullet}
@@ -30,7 +31,7 @@ export default function ProblemSection() {
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

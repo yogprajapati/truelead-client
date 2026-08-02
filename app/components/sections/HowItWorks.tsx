@@ -1,9 +1,10 @@
 import { HOW_IT_WORKS_CONTENT, HOW_IT_WORKS_STEPS } from "@/app/constants/landing/how-it-works";
+import Container from "@/app/components/ui/Container";
 
 export default function HowItWorks() {
   return (
     <section id="how-it-works" aria-labelledby="how-it-works-heading" className="bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <Container className="py-24">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
             {HOW_IT_WORKS_CONTENT.eyebrow}
@@ -16,7 +17,7 @@ export default function HowItWorks() {
           </h2>
         </div>
 
-        <ol className="mt-12 grid gap-8 md:grid-cols-4">
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           {HOW_IT_WORKS_STEPS.map((item) => (
             <li key={item.id} className="flex flex-col gap-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-DEFAULT bg-primary text-base font-bold text-primary-foreground">
@@ -27,7 +28,7 @@ export default function HowItWorks() {
             </li>
           ))}
         </ol>
-      </div>
+      </Container>
     </section>
   );
 }

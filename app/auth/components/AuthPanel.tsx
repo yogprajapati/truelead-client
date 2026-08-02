@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import SignInForm from "@/app/auth/components/SignInForm";
 import SignUpForm from "@/app/auth/components/SignUpForm";
+import Card from "@/app/components/ui/Card";
 import { SITE_NAME } from "@/app/constants/landing/site";
 import type { AuthSessionResponse } from "@/app/types/auth";
 
@@ -19,10 +20,14 @@ export default function AuthPanel({ initialMode = "signin", onAuthenticated }: A
   const isSignIn = mode === "signin";
 
   return (
-    <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-DEFAULT border border-border bg-background">
-      {/* Mobile (<md): one full-width form at a time. Bounded height with
-          its own scroll, so filling a tall form never scrolls the page. */}
-      <div className="max-h-[80vh] overflow-y-auto scrollbar-hide md:hidden">
+    <Card className="relative mx-auto w-full max-w-4xl overflow-hidden">
+      {/* Mobile (<md): one full-width form at a time. The page itself
+          scrolls (same strategy as the forgot/reset-password screens) —
+          previously bounded to max-h-[80vh] with its own overflow-y-auto,
+          which used a static vh unit (wrong on mobile browsers with a
+          collapsing address bar) and hid the scrollbar with no other
+          affordance, so a long SignUpForm could get silently clipped. */}
+      <div className="md:hidden">
         {isSignIn ? (
           <SignInForm onSuccess={onAuthenticated} />
         ) : (
@@ -102,6 +107,6 @@ export default function AuthPanel({ initialMode = "signin", onAuthenticated }: A
           </button>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

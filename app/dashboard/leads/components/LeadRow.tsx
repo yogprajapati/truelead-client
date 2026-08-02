@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import ReviewStatusBadge from "@/app/components/ReviewStatusBadge";
-import { useLeadsStore } from "@/app/store/leadsStore";
+import { useLeadRowActions } from "@/app/dashboard/leads/hooks/useLeadRowActions";
 import { MAX_MANUAL_LEAD_RETRIES, type LeadListItem } from "@/app/types/leads";
 
 interface LeadRowProps {
@@ -13,19 +12,16 @@ interface LeadRowProps {
   onDelete: (leadId: string) => void;
 }
 
-// One lead's row. Subscribes only to its own entry in useLeadsStore (kept
-// live by the SSE stream from Phase 2) with a fallback to the value the
-// page fetched over HTTP — so a LEAD_COMPLETE event for this exact lead
-// re-renders only this row, never the surrounding table or its siblings.
+// One lead's row (the >=md table view — see LeadCard for the <md stacked
+// equivalent, which shares this same behavior via useLeadRowActions).
 // Viewing/approving/rejecting a report lives on the dedicated Reports
 // page, not here — Retry/Delete are the only row-level actions this table
 // owns.
 export default function LeadRow({ lead, isPending, error, onRetry, onDelete }: LeadRowProps) {
-  const liveStatus = useLeadsStore((s) => s.leadStatuses[lead.lead_id]);
-  const status = liveStatus ?? lead.status;
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
-
-  const canRetry = status === "failed" && (lead.manual_retry_count ?? 0) < MAX_MANUAL_LEAD_RETRIES;
+  const { status, canRetry, confirmingDelete, requestDelete, cancelDelete, confirmDelete } = useLeadRowActions({
+    lead,
+    onDelete,
+  });
 
   return (
     <tr className="border-b border-border last:border-0">
@@ -45,10 +41,7 @@ export default function LeadRow({ lead, isPending, error, onRetry, onDelete }: L
             <button
               type="button"
               disabled={isPending}
-              onClick={() => {
-                setConfirmingDelete(false);
-                onDelete(lead.lead_id);
-              }}
+              onClick={confirmDelete}
               className="rounded-DEFAULT bg-primary px-2 py-1 text-xs font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? "Deleting..." : "Yes, delete"}
@@ -56,7 +49,7 @@ export default function LeadRow({ lead, isPending, error, onRetry, onDelete }: L
             <button
               type="button"
               disabled={isPending}
-              onClick={() => setConfirmingDelete(false)}
+              onClick={cancelDelete}
               className="rounded-DEFAULT border border-border px-2 py-1 text-xs text-foreground/70 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
@@ -78,7 +71,7 @@ export default function LeadRow({ lead, isPending, error, onRetry, onDelete }: L
             <button
               type="button"
               disabled={isPending}
-              onClick={() => setConfirmingDelete(true)}
+              onClick={requestDelete}
               className="rounded-DEFAULT border border-primary/30 px-2 py-1 text-xs font-medium text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               Delete

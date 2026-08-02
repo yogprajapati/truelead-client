@@ -43,7 +43,7 @@ export default function SearchBar({ isSearching, onSearch }: SearchBarProps) {
       <button
         type="submit"
         disabled={isSearching || value.trim() === ""}
-        className="rounded-DEFAULT bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        className="shrink-0 rounded-DEFAULT bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSearching ? "Searching..." : "Search"}
       </button>

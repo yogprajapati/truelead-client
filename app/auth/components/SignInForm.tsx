@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signInSchema, type SignInInput } from "@/app/schemas/auth";
 import { api } from "@/app/lib/api";
 import PasswordInput from "@/app/auth/components/PasswordInput";
+import Button from "@/app/components/ui/Button";
 import type { AuthSessionResponse } from "@/app/types/auth";
 
 interface SignInFormProps {
@@ -32,7 +33,7 @@ export default function SignInForm({ onSuccess }: SignInFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-5 px-8 py-10">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full max-w-sm flex-col gap-5 px-6 py-8 sm:px-8 sm:py-10">
       <div>
         <h2 className="text-2xl font-bold text-foreground">Sign in</h2>
         <p className="mt-1 text-sm text-foreground/70">Welcome back — enter your details.</p>
@@ -85,13 +86,9 @@ export default function SignInForm({ onSuccess }: SignInFormProps) {
         </Link>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-2 inline-flex items-center justify-center rounded-DEFAULT bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-      >
+      <Button type="submit" disabled={isSubmitting} className="mt-2 w-full">
         {isSubmitting ? "Signing in..." : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }

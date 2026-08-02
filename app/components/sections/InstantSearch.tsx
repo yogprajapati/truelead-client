@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { Search, CheckCircle2 } from "lucide-react";
 import {
   INSTANT_SEARCH_CONTENT,
   INSTANT_SEARCH_HIGHLIGHTS,
   INSTANT_SEARCH_MOCK,
 } from "@/app/constants/landing/instant-search";
+import Container from "@/app/components/ui/Container";
+import Button from "@/app/components/ui/Button";
 
 // Spotlights the B2B Search Module (see app/dashboard/search) as a second,
 // faster path alongside the batch-upload flow the rest of the page walks
@@ -14,7 +15,7 @@ import {
 export default function InstantSearch() {
   return (
     <section id="instant-search" aria-labelledby="instant-search-heading" className="border-t border-border bg-muted">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <Container className="py-24">
         <div className="grid items-center gap-16 md:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-primary">
@@ -45,12 +46,9 @@ export default function InstantSearch() {
               })}
             </ul>
 
-            <Link
-              href={INSTANT_SEARCH_CONTENT.ctaHref}
-              className="mt-10 inline-flex items-center justify-center rounded-DEFAULT bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-            >
+            <Button href={INSTANT_SEARCH_CONTENT.ctaHref} size="lg" className="mt-10">
               {INSTANT_SEARCH_CONTENT.ctaLabel}
-            </Link>
+            </Button>
           </div>
 
           <div className="relative isolate">
@@ -82,7 +80,7 @@ export default function InstantSearch() {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
